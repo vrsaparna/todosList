@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Load More Todos</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .todo { padding: 8px; border: 1px solid #ccc; margin: 5px 0; }
+    button { padding: 10px 15px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Todo List</h2>
+
+<input id="search" type="text" placeholder="Search todo">
+
+<div id="todoList"></div>
+
+<button onclick="loadTodos()">Load More</button>
+
+<script>
+
+let todoItems = [];
+
+const search = document.getElementById("search");
+const todoList = document.getElementById("todoList");
+const loadBtn = document.querySelector("button");
+
+let limit = 5;
+let skip = 0;
+
+async function loadTodos() {
+
+  try {
+
+    const res = await fetch(
+      `https://dummyjson.com/todos?limit=${limit}&skip=${skip}`
+    );
+
+    const data = await res.json();
+
+    todoItems = [...todoItems, ...data.todos];
+
+    renderTodos(todoItems);
+
+    skip += limit;
+
+  } catch (err) {
+
+    todoList.innerHTML = "<p>Error Loading Data</p>";
+  }
+}
+
+function renderTodos(data) {
+
+  todoList.innerHTML = "";
+
+  if (data.length === 0) {
+    todoList.innerHTML = "<p>No Data Found</p>";
+    return;
+  }
+
+  data.forEach(todo => {
+
+    todoList.innerHTML += `
+      <div class="todo">
+        ${todo.id} - ${todo.todo}
+      </div>
+    `;
+  });
+}
+
+loadTodos();
+
+search.addEventListener("input", e => {
+
+  const sText = e.target.value.toLowerCase();
+
+  const filteredItems = todoItems.filter(item =>
+    item.todo.toLowerCase().includes(sText)
+  );
+
+  renderTodos(filteredItems);
+
+});
+
+</script>
+
+</body>
+</html>
