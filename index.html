@@ -11,17 +11,11 @@
 <body>
 
 <h2>Todo List</h2>
-
 <input id="search" type="text" placeholder="Search todo">
-
 <div id="todoList"></div>
-
 <button onclick="loadTodos()">Load More</button>
-
 <script>
-
 let todoItems = [];
-
 const search = document.getElementById("search");
 const todoList = document.getElementById("todoList");
 const loadBtn = document.querySelector("button");
@@ -30,38 +24,26 @@ let limit = 5;
 let skip = 0;
 
 async function loadTodos() {
-
   try {
-
     const res = await fetch(
       `https://dummyjson.com/todos?limit=${limit}&skip=${skip}`
     );
-
     const data = await res.json();
-
     todoItems = [...todoItems, ...data.todos];
-
     renderTodos(todoItems);
-
     skip += limit;
-
   } catch (err) {
-
     todoList.innerHTML = "<p>Error Loading Data</p>";
   }
 }
 
 function renderTodos(data) {
-
   todoList.innerHTML = "";
-
   if (data.length === 0) {
     todoList.innerHTML = "<p>No Data Found</p>";
     return;
   }
-
   data.forEach(todo => {
-
     todoList.innerHTML += `
       <div class="todo">
         ${todo.id} - ${todo.todo}
@@ -71,19 +53,13 @@ function renderTodos(data) {
 }
 
 loadTodos();
-
 search.addEventListener("input", e => {
-
   const sText = e.target.value.toLowerCase();
-
   const filteredItems = todoItems.filter(item =>
     item.todo.toLowerCase().includes(sText)
   );
-
   renderTodos(filteredItems);
-
 });
-
 </script>
 
 </body>
